@@ -11,12 +11,12 @@ api:
 entryPoints:
   web:
     address: ":80"
-    # Redirect HTTP → HTTPS (uncomment setelah SSL ready)
-    # http:
-    #   redirections:
-    #     entryPoint:
-    #       to: websecure
-    #       scheme: https
+    # Redirect HTTP → HTTPS
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
   websecure:
     address: ":443"
 
@@ -27,14 +27,14 @@ providers:
     exposedByDefault: false
     network: web
 
-# Let's Encrypt ACME (uncomment untuk SSL otomatis)
-# certificatesResolvers:
-#   letsencrypt:
-#     acme:
-#       email: email@example.com
-#       storage: /acme/acme.json
-#       httpChallenge:
-#         entryPoint: web
+# Let's Encrypt ACME
+certificatesResolvers:
+  myresolver:
+    acme:
+      email: admin@rizzz.dev  # GANTI dengan email aktif kamu
+      storage: /acme/acme.json
+      httpChallenge:
+        entryPoint: web
 
 # Logging
 log:

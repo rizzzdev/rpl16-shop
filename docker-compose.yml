@@ -18,8 +18,8 @@ services:
       - "traefik.http.routers.rpl16.service=rpl16"
       - "traefik.http.services.rpl16.loadbalancer.server.port=3202"
     networks:
-      - web
+      - proxy
 
 networks:
-  web:
+  proxy:
     external: true
