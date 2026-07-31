@@ -17,10 +17,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             padding: 40px 24px;
         }
-        .container { max-width: 700px; text-align: center; }
+        .container { max-width: 980px; width: 100%; text-align: center; }
 
         .badge {
             display: inline-block;
@@ -57,8 +56,95 @@
             max-width: 500px;
             border-radius: 16px;
             box-shadow: 0 8px 32px rgba(0,0,0,0.10);
-            margin-bottom: 36px;
+            margin-bottom: 48px;
         }
+
+        /* --- Fitur Halaman --- */
+        .features-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .features-sub {
+            color: #6b6b80;
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+            text-align: left;
+            margin-bottom: 48px;
+        }
+        .feature-card {
+            background: white;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(108,99,255,0.15);
+        }
+        .feature-card .card-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+        .feature-card .card-icon {
+            font-size: 2rem;
+        }
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .feature-card .tech {
+            display: inline-flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .feature-card .tech span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            background: #eef0ff;
+            color: #6c63ff;
+        }
+        .feature-card .tech span.js { background: #fff4e0; color: #b7791f; }
+        .feature-card .desc {
+            font-size: 0.88rem;
+            color: #6b6b80;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        .feature-card ul {
+            list-style: none;
+            margin-top: auto;
+        }
+        .feature-card ul li {
+            font-size: 0.85rem;
+            padding: 5px 0;
+            color: #3a3a4d;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+        .feature-card ul li::before {
+            content: "✓";
+            color: #4caf50;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .feature-card ul li.muted::before { content: "✗"; color: #d0d0e0; }
+        .feature-card ul li.muted { color: #a0a0b8; }
 
         /* --- Links --- */
         .links {
@@ -100,6 +186,7 @@
         @media (max-width: 500px) {
             h1 { font-size: 1.8rem; }
             .links { flex-direction: column; align-items: center; }
+            .features-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -111,6 +198,83 @@
         <p class="subtitle">E-commerce sederhana untuk memahami HTML, CSS, dan JavaScript.</p>
 
         <img src="analogi.jpg" alt="Analogi HTML, CSS, dan JavaScript" class="analogi-img">
+
+        <h2 class="features-title">Fitur di Setiap Halaman</h2>
+        <p class="features-sub">Klik halaman di bawah untuk melihat langsung hasilnya — setiap halaman bertambah canggih secara bertahap.</p>
+
+        <div class="features-grid">
+
+            <!-- ============ HALAMAN 1 ============ -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-icon">📄</span>
+                    <h3>Halaman 1 — HTML Only</h3>
+                </div>
+                <div class="tech"><span>HTML</span></div>
+                <p class="desc">Kerangka website toko online paling polos. Hanya struktur, belum ada pakaian (CSS) dan gerakan (JS).</p>
+                <ul>
+                    <li>Struktur semantik: <strong>header, nav, main, section, article, footer</strong></li>
+                    <li>Navigasi dengan anchor link (Beranda, Produk, Tentang)</li>
+                    <li>Section Hero dengan deskripsi toko</li>
+                    <li>Form filter kategori (dropdown + tombol)</li>
+                    <li>3 kartu produk statis contoh (gambar placeholder, harga, rating, kategori)</li>
+                    <li>Tombol "Tambah ke Keranjang" (tampilan saja, belum berfungsi)</li>
+                    <li>Section Tentang dengan penjelasan HTML/CSS/JS</li>
+                    <li class="muted">Belum ada styling / tampilan menarik</li>
+                    <li class="muted">Belum ada interaktivitas (filter, keranjang, dll.)</li>
+                </ul>
+            </div>
+
+            <!-- ============ HALAMAN 2 ============ -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-icon">🎨</span>
+                    <h3>Halaman 2 — HTML + CSS</h3>
+                </div>
+                <div class="tech"><span>HTML</span><span>CSS</span></div>
+                <p class="desc">Struktur yang sama persis dengan Halaman 1, tapi sekarang tampil cantik. Ini kekuatan CSS — mengubah penampilan tanpa mengubah struktur.</p>
+                <ul>
+                    <li>Tema gelap elegan dengan <strong>CSS custom properties</strong> (variabel warna)</li>
+                    <li>Background animasi gradien yang mengambang pelan</li>
+                    <li>Header dengan gradien warna</li>
+                    <li>Navigasi <strong>sticky</strong> dengan efek blur (backdrop-filter)</li>
+                    <li>Grid produk responsif (<strong>auto-fill minmax</strong>)</li>
+                    <li>Kartu produk: hover lift, zoom gambar, badge diskon, tag kategori</li>
+                    <li>Rating bintang + harga coret (harga lama vs baru)</li>
+                    <li>Tombol dengan efek hover dan bayangan</li>
+                    <li>Section Tentang dengan tampilan <strong>dl</strong> yang rapi</li>
+                    <li>Responsive di HP (media query)</li>
+                    <li class="muted">Filter & keranjang masih tampilan saja (belum berfungsi)</li>
+                </ul>
+            </div>
+
+            <!-- ============ HALAMAN 3 ============ -->
+            <div class="feature-card">
+                <div class="card-head">
+                    <span class="card-icon">🚀</span>
+                    <h3>Halaman 3 — HTML + CSS + JS</h3>
+                </div>
+                <div class="tech"><span>HTML</span><span>CSS</span><span class="js">JavaScript</span></div>
+                <p class="desc">Versi lengkap! Data produk asli diambil langsung dari <strong>DummyJSON API</strong> dan seluruh tampilan jadi hidup dengan JavaScript.</p>
+                <ul>
+                    <li>Data produk dinamis dari API DummyJSON (fetch)</li>
+                    <li>Filter kategori yang dimuat otomatis dari API</li>
+                    <li>Search produk real-time (debounce 400ms)</li>
+                    <li>Sorting produk: harga ↑↓, rating terbaik, nama A-Z / Z-A</li>
+                    <li>Pagination (12 produk/halaman + info halaman)</li>
+                    <li>Modal detail produk (deskripsi, stok, brand, harga diskon)</li>
+                    <li>Keranjang belanja drawer: tambah/kurang qty, hapus item</li>
+                    <li>Total harga & badge jumlah item otomatis terhitung</li>
+                    <li>Keranjang & tema tersimpan di <strong>localStorage</strong> (tidak hilang saat refresh)</li>
+                    <li>Dark mode toggle (🌙/☀️)</li>
+                    <li>Checkout demo + notifikasi <strong>toast</strong></li>
+                    <li>Tombol back-to-top</li>
+                    <li>Shortcut keyboard (Esc menutup modal/keranjang)</li>
+                    <li>Loading spinner & penanganan error saat fetch</li>
+                </ul>
+            </div>
+
+        </div>
 
         <div class="links">
             <a href="page1.html" target="_blank">
