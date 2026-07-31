@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman 1 — HTML Only (RPL16-Shop)</title>
+    <!--
+    ============================================================
+    🏗️  HALAMAN INI HANYA MENGGUNAKAN HTML
+    ============================================================
+    INI ADALAH KERANGKA WEBSITE TOKO ONLINE.
+
+    Yang terlihat di sini hanyalah struktur:
+    - <header>      → kepala (logo, judul)
+    - <nav>         → navigasi
+    - <main>        → badan utama (daftar produk)
+    - <section>     → bagian-bagian
+    - <article>     → kartu produk
+    - <footer>      → kaki
+
+    Belum ada CSS (pakaian) dan JavaScript (gerakan).
+    Lihat betapa polosnya tampilan ini!
+    ============================================================
+    -->
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header>
+        <h1>🛍️ RPL16-Shop</h1>
+        <p>Toko Online Sederhana — Hanya HTML</p>
+    </header>
+
+    <!-- ============ NAVIGASI ============ -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============ KONTEN UTAMA ============ -->
+    <main>
+
+        <!-- Hero -->
+        <section>
+            <h2>Selamat Datang di RPL16-Shop</h2>
+            <p>Temukan produk terbaik dengan harga terjangkau. Semua data diambil dari API gratis DummyJSON.</p>
+            <hr>
+        </section>
+
+        <!-- Filter Kategori -->
+        <section id="produk">
+            <h2>Daftar Produk</h2>
+
+            <fieldset>
+                <legend>Filter Kategori</legend>
+                <label for="kategori">Pilih Kategori:</label>
+                <select id="kategori" name="kategori">
+                    <option value="">Semua Produk</option>
+                    <option value="smartphones">Smartphones</option>
+                    <option value="laptops">Laptops</option>
+                    <option value="fragrances">Fragrances</option>
+                    <option value="skincare">Skincare</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="home-decoration">Home Decoration</option>
+                </select>
+                <button type="button">Filter</button>
+            </fieldset>
+
+            <hr>
+
+            <!-- Daftar Produk (akan diisi oleh JavaScript di halaman 3) -->
+            <article>
+                <h3>Contoh Kartu Produk (HTML Only)</h3>
+                <figure>
+                    <img src="https://placehold.co/300x300/cccccc/333333?text=Produk" alt="Foto produk placeholder" width="200" height="200">
+                </figure>
+                <h4>iPhone 15 Pro Max</h4>
+                <p>Harga: $1199</p>
+                <p>Rating: 4.5/5 (120 ulasan)</p>
+                <p>Kategori: Smartphones</p>
+                <button type="button">Tambah ke Keranjang</button>
+            </article>
+
+            <article>
+                <h3>Contoh Kartu Produk (HTML Only)</h3>
+                <figure>
+                    <img src="https://placehold.co/300x300/cccccc/333333?text=Produk" alt="Foto produk placeholder" width="200" height="200">
+                </figure>
+                <h4>Samsung Galaxy S24</h4>
+                <p>Harga: $899</p>
+                <p>Rating: 4.3/5 (98 ulasan)</p>
+                <p>Kategori: Smartphones</p>
+                <button type="button">Tambah ke Keranjang</button>
+            </article>
+
+            <article>
+                <h3>Contoh Kartu Produk (HTML Only)</h3>
+                <figure>
+                    <img src="https://placehold.co/300x300/cccccc/333333?text=Produk" alt="Foto produk placeholder" width="200" height="200">
+                </figure>
+                <h4>MacBook Pro 16"</h4>
+                <p>Harga: $2499</p>
+                <p>Rating: 4.8/5 (200 ulasan)</p>
+                <p>Kategori: Laptops</p>
+                <button type="button">Tambah ke Keranjang</button>
+            </article>
+
+        </section>
+
+        <!-- Tentang -->
+        <section id="tentang">
+            <h2>Tentang RPL16-Shop</h2>
+            <p>RPL16-Shop adalah demo sederhana untuk memahami konsep dasar pemrograman web. Data produk diambil dari <strong>DummyJSON API</strong> yang gratis dan tidak memerlukan autentikasi.</p>
+
+            <dl>
+                <dt>HTML</dt>
+                <dd>Membuat struktur halaman: header, nav, main, section, article, footer</dd>
+
+                <dt>CSS</dt>
+                <dd>Memberikan tampilan yang menarik dan responsif</dd>
+
+                <dt>JavaScript</dt>
+                <dd>Mengambil data dari API, menampilkan produk, dan mengelola keranjang belanja</dd>
+            </dl>
+        </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p>© 2026 RPL16-Shop — Dibuat dengan <strong>HTML saja</strong> sebagai bahan demo.</p>
+        <!--
+        🧠 INGAT:
+        HTML = KERANGKA (tulang)
+        CSS  = PAKAIAN (penampilan)
+        JS   = GERAKAN (interaktivitas)
+
+        Lanjut ke halaman 2 untuk melihat CSS menambah keindahan!
+        -->
+        <p>Data dari: DummyJSON API (https://dummyjson.com)</p>
+    </footer>
+
+</body>
+</html>

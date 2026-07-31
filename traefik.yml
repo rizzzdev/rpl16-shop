@@ -1,0 +1,43 @@
+# ============================================
+# Traefik v3 — Static Configuration
+# ============================================
+
+# API Dashboard (opsional, buka untuk debug)
+api:
+  dashboard: true
+  insecure: true  # Hapus ini di production
+
+# Entry points
+entryPoints:
+  web:
+    address: ":80"
+    # Redirect HTTP → HTTPS (uncomment setelah SSL ready)
+    # http:
+    #   redirections:
+    #     entryPoint:
+    #       to: websecure
+    #       scheme: https
+  websecure:
+    address: ":443"
+
+# Providers (Docker)
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: web
+
+# Let's Encrypt ACME (uncomment untuk SSL otomatis)
+# certificatesResolvers:
+#   letsencrypt:
+#     acme:
+#       email: email@example.com
+#       storage: /acme/acme.json
+#       httpChallenge:
+#         entryPoint: web
+
+# Logging
+log:
+  level: INFO
+
+accessLog: {}

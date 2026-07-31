@@ -1,0 +1,25 @@
+# ============================================
+# RPL16-Shop — Docker Compose + Traefik
+# ============================================
+
+services:
+  # --- RPL16-Shop (Static HTML) ---
+  rpl16shop:
+    build: .
+    container_name: rpl16shop
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      # Dashboard router (GANTI DOMAINNYA)
+      - "traefik.enable=true"
+      - "traefik.http.routers.rpl16.rule=Host(`rpl16-shop.${DOMAIN_NAME}`)"
+      - "traefik.http.routers.rpl16.entrypoints=websecure"
+      - "traefik.http.routers.rpl16.tls.certresolver=myresolver"
+      - "traefik.http.routers.rpl16.service=rpl16"
+      - "traefik.http.services.rpl16.loadbalancer.server.port=3202"
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

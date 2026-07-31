@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman 2 — HTML + CSS (RPL16-Shop)</title>
+    <!--
+    ============================================================
+    💄  HALAMAN INI SUDAH DITAMBAH CSS
+    ============================================================
+    Struktur HTML-nya SAMA PERSIS dengan halaman 1.
+    Tapi sekarang sudah ditambahkan CSS di dalam tag <style>.
+
+    Lihat perbedaannya:
+    ✅ Warna-warni dan menarik
+    ✅ Tata letak rapi dengan grid & flexbox
+    ✅ Kartu produk dengan bayangan elegan
+    ✅ Tombol dan link punya efek hover
+    ✅ Responsive di HP
+
+    Inilah kekuatan CSS — mengubah tampilan tanpa mengubah struktur!
+    ============================================================
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ====================================================
+                   CSS — MEMBUAT HALAMAN INDAH
+                   ==================================================== */
+
+        :root {
+            --primary: #6c63ff;
+            --primary-dark: #5a52d5;
+            --secondary: #ff6b6b;
+            --accent: #ffd93d;
+            --bg: #0f0f1a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #222240;
+            --text: #f0f0f5;
+            --text-light: #a0a0b8;
+            --border: rgba(255,255,255,0.06);
+            --radius: 16px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.3);
+            --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* --- Animated Background --- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,107,107,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(255,217,61,0.04) 0%, transparent 50%);
+            animation: bgFloat 25s ease-in-out infinite;
+            z-index: -1;
+        }
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-2%, 1%) rotate(1deg); }
+            66% { transform: translate(1%, -2%) rotate(-1deg); }
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 50px 24px 40px;
+            position: relative;
+        }
+        header h1 { font-size: 2.5rem; font-weight: 800; }
+        header p { font-size: 1.05rem; opacity: 0.85; margin-top: 4px; }
+
+        /* --- NAV --- */
+        nav {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+        }
+        nav ul li a {
+            display: block;
+            padding: 8px 24px;
+            border-radius: 50px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        nav ul li a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* --- MAIN --- */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* --- SECTION --- */
+        section {
+            margin-bottom: 40px;
+        }
+        section > h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+
+        /* --- HERO --- */
+        .hero-text {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        .hero-text h2 { border-bottom: none; font-size: 1.8rem; }
+        .hero-text p { color: var(--text-light); max-width: 500px; margin: 0 auto; }
+
+        /* --- FILTER --- */
+        .filter-box {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        .filter-box label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .filter-box select {
+            padding: 10px 16px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-box select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .filter-box button {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(108,99,255,0.4);
+        }
+
+        /* --- PRODUK GRID --- */
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        /* --- KARTU PRODUK --- */
+        .kartu-produk {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .kartu-produk:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(108,99,255,0.2);
+            border-color: var(--primary);
+        }
+        .kartu-produk .img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: var(--bg);
+        }
+        .kartu-produk .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .kartu-produk:hover .img-wrap img {
+            transform: scale(1.08);
+        }
+        .kartu-produk .badge-diskon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .kartu-produk .info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .kartu-produk .kategori-tag {
+            display: inline-block;
+            background: rgba(108,99,255,0.15);
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        .kartu-produk h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .kartu-produk .harga {
+            margin-top: auto;
+            padding-top: 12px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .kartu-produk .harga .harga-baru {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .kartu-produk .harga .harga-lama {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+        .kartu-produk .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+        .kartu-produk .rating .bintang {
+            color: var(--accent);
+        }
+        .kartu-produk .btn-keranjang {
+            margin-top: 14px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .kartu-produk .btn-keranjang:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108,99,255,0.35);
+        }
+
+        /* --- DL --- */
+        dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px 20px;
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        dt { font-weight: 700; color: var(--accent); white-space: nowrap; }
+        dt::after { content: " →"; color: var(--text-light); }
+        dd { color: var(--text-light); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 36px 24px;
+        }
+        footer p { font-size: 0.85rem; color: var(--text-light); }
+        footer p strong { color: var(--text); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            nav ul { gap: 4px; }
+            nav ul li a { font-size: 0.8rem; padding: 6px 14px; }
+            .produk-grid { grid-template-columns: 1fr; }
+            .filter-box { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header>
+        <h1>🛍️ RPL16-Shop</h1>
+        <p>Toko Online Sederhana — HTML + CSS</p>
+    </header>
+
+    <!-- ============ NAVIGASI ============ -->
+    <nav>
+        <ul>
+            <li><a href="index.html">🏠 Beranda</a></li>
+            <li><a href="#produk">🛒 Produk</a></li>
+            <li><a href="#tentang">📖 Tentang</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============ KONTEN UTAMA ============ -->
+    <main>
+
+        <!-- Hero -->
+        <section>
+            <div class="hero-text">
+                <h2>Selamat Datang di RPL16-Shop ✨</h2>
+                <p>Temukan produk terbaik dengan harga terjangkau. Semua data diambil dari API gratis DummyJSON.</p>
+            </div>
+        </section>
+
+        <!-- Filter -->
+        <section id="produk">
+            <h2>🛒 Daftar Produk</h2>
+
+            <div class="filter-box">
+                <label for="kategori">🏷️ Kategori:</label>
+                <select id="kategori">
+                    <option value="">Semua Produk</option>
+                    <option value="smartphones">📱 Smartphones</option>
+                    <option value="laptops">💻 Laptops</option>
+                    <option value="fragrances">🌸 Fragrances</option>
+                    <option value="skincare">🧴 Skincare</option>
+                    <option value="groceries">🥬 Groceries</option>
+                    <option value="home-decoration">🏠 Home Decoration</option>
+                </select>
+                <button>🔍 Filter</button>
+            </div>
+
+            <!-- Produk Grid (static contoh) -->
+            <div class="produk-grid">
+
+                <article class="kartu-produk">
+                    <div class="img-wrap">
+                        <img src="https://placehold.co/400x400/1a1a2e/6c63ff?text=Produk+1" alt="iPhone 15 Pro Max">
+                        <span class="badge-diskon">-12%</span>
+                    </div>
+                    <div class="info">
+                        <span class="kategori-tag">Smartphones</span>
+                        <h3>iPhone 15 Pro Max</h3>
+                        <div class="rating">
+                            <span class="bintang">★★★★★</span>
+                            <span>4.5 (120)</span>
+                        </div>
+                        <div class="harga">
+                            <span class="harga-baru">$1,055</span>
+                            <span class="harga-lama">$1,199</span>
+                        </div>
+                        <button class="btn-keranjang">🛒 Tambah ke Keranjang</button>
+                    </div>
+                </article>
+
+                <article class="kartu-produk">
+                    <div class="img-wrap">
+                        <img src="https://placehold.co/400x400/1a1a2e/ff6b6b?text=Produk+2" alt="Samsung Galaxy S24">
+                        <span class="badge-diskon">-10%</span>
+                    </div>
+                    <div class="info">
+                        <span class="kategori-tag">Smartphones</span>
+                        <h3>Samsung Galaxy S24 Ultra</h3>
+                        <div class="rating">
+                            <span class="bintang">★★★★☆</span>
+                            <span>4.3 (98)</span>
+                        </div>
+                        <div class="harga">
+                            <span class="harga-baru">$809</span>
+                            <span class="harga-lama">$899</span>
+                        </div>
+                        <button class="btn-keranjang">🛒 Tambah ke Keranjang</button>
+                    </div>
+                </article>
+
+                <article class="kartu-produk">
+                    <div class="img-wrap">
+                        <img src="https://placehold.co/400x400/1a1a2e/ffd93d?text=Produk+3" alt="MacBook Pro 16">
+                    </div>
+                    <div class="info">
+                        <span class="kategori-tag">Laptops</span>
+                        <h3>MacBook Pro 16" M3 Max</h3>
+                        <div class="rating">
+                            <span class="bintang">★★★★★</span>
+                            <span>4.8 (200)</span>
+                        </div>
+                        <div class="harga">
+                            <span class="harga-baru">$2,499</span>
+                        </div>
+                        <button class="btn-keranjang">🛒 Tambah ke Keranjang</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Tentang -->
+        <section id="tentang">
+            <h2>📖 Tentang RPL16-Shop</h2>
+            <p style="color:var(--text-light);margin-bottom:16px;">RPL16-Shop adalah demo sederhana untuk memahami konsep dasar pemrograman web. Data produk diambil dari <strong>DummyJSON API</strong>.</p>
+
+            <dl>
+                <dt>HTML</dt>
+                <dd>Membuat struktur: header, nav, main, section, article, footer</dd>
+                <dt>CSS</dt>
+                <dd>Memberikan tampilan menarik dengan gradient, grid, hover effects, dan responsive</dd>
+                <dt>JavaScript</dt>
+                <dd>Mengambil data dari API, menampilkan produk, dan mengelola keranjang belanja</dd>
+            </dl>
+        </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p>© 2026 RPL16-Shop — Dibuat dengan <strong>HTML + CSS</strong> sebagai bahan demo.</p>
+        <p style="margin-top:4px;">Data dari: DummyJSON API (https://dummyjson.com)</p>
+        <!--
+        🧠 INGAT:
+        HTML = KERANGKA (tulang)
+        CSS  = PAKAIAN (penampilan)
+        JS   = GERAKAN (interaktivitas)
+
+        Lanjut ke halaman 3 untuk melihat JavaScript menambah interaktivitas!
+        -->
+    </footer>
+
+</body>
+</html>

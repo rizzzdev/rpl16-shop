@@ -1,0 +1,16 @@
+# ============================================
+# .dockerignore
+# ============================================
+
+.git
+.gitignore
+README.md
+Dockerfile
+docker-compose.yml
+traefik.yml
+nginx.conf
+*.md
+.vscode
+node_modules
+.DS_Store
+Thumbs.db

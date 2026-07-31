@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPL16-Shop — Demo Pemrograman Web Dasar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: #f5f6fa;
+            color: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+        .container { max-width: 700px; text-align: center; }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #6c63ff, #ff6b6b);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        h1 .gradient {
+            background: linear-gradient(135deg, #6c63ff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #6b6b80;
+            margin-bottom: 30px;
+        }
+
+        /* --- Gambar Analogi --- */
+        .analogi-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+            margin-bottom: 36px;
+        }
+
+        /* --- Links --- */
+        .links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 14px;
+            padding: 18px 28px;
+            text-decoration: none;
+            color: #1a1a2e;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .links a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(108,99,255,0.15);
+            border-color: #6c63ff;
+        }
+        .links a .icon {
+            font-size: 1.5rem;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #a0a0b8;
+        }
+
+        @media (max-width: 500px) {
+            h1 { font-size: 1.8rem; }
+            .links { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="badge">🎓 Demo Pemrograman Web</span>
+        <h1>Selamat Datang di<br><span class="gradient">RPL16-Shop</span></h1>
+        <p class="subtitle">E-commerce sederhana untuk memahami HTML, CSS, dan JavaScript.</p>
+
+        <img src="analogi.jpg" alt="Analogi HTML, CSS, dan JavaScript" class="analogi-img">
+
+        <div class="links">
+            <a href="page1.html" target="_blank">
+                <span class="icon">📄</span> Halaman 1 — HTML Only
+            </a>
+            <a href="page2.html" target="_blank">
+                <span class="icon">🎨</span> Halaman 2 — HTML + CSS
+            </a>
+            <a href="page3.html" target="_blank">
+                <span class="icon">🚀</span> Halaman 3 — HTML + CSS + JS
+            </a>
+        </div>
+
+        <p class="footer-note">Setiap halaman akan terbuka di tab baru</p>
+    </div>
+
+</body>
+</html>
