@@ -8,7 +8,6 @@ README.md
 Dockerfile
 docker-compose.yml
 traefik.yml
-nginx.conf
 *.md
 .vscode
 node_modules
